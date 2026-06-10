@@ -1,0 +1,29 @@
+.item{
+    width:90px;
+    height:400px;
+    overflow:hidden;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.5s;
+    position:relative;
+    box-shadow:0 5px 20px rgba(0,0,0,.5);
+}
+
+.item:hover{
+    width:300px;
+}
+
+.item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.info{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:20px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.9));
+}

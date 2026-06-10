@@ -1,0 +1,44 @@
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.85);
+    overflow:auto;
+    z-index:999;
+}
+
+.modal-content{
+    background:white;
+    width:85%;
+    max-width:1000px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:15px;
+}
+
+.fechar{
+    float:right;
+    font-size:40px;
+    cursor:pointer;
+    color:black;
+}
+
+.modal-content h1{
+    color:#020b2c;
+    margin-bottom:15px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.modal-content h2{
+    margin-top:20px;
+    color:black;
+}
+
+.modal-content p{
+    margin-top:10px;
+    line-height:1.8;
+}
+

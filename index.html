@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/modal.css">
+<link rel="stylesheet" href="css/item.css">
+
+<title>Países Turísticos</title>
+
+
+<body>
+
+<div class="container">
+
+<div class="item" onclick="abrirPais('brasil')">
+    <img src="img/brasil.webp" alt="Brasil">
+    <div class="info">
+        <h3>Brasil</h3>
+    </div>
+</div>
+
+<div class="item" onclick="abrirPais('japao')">
+    <img src="img/japao.jpg" alt="Japão">
+    <div class="info">
+        <h3>Japão</h3>
+    </div>
+</div>
+
+<div class="item" onclick="abrirPais('franca')">
+    <img src="img/bandeira-da-franca.webp" alt="França">
+    <div class="info">
+        <h3>França</h3>
+    </div>
+</div>
+
+<div class="item" onclick="abrirPais('italia')">
+    <img src="img/italia.jpg" alt="Itália">
+    <div class="info">
+        <h3>Itália</h3>
+    </div>
+</div>
+
+<div class="item" onclick="abrirPais('canada')">
+    <img src="img/canada.jpg" alt="Canadá">
+    <div class="info">
+        <h3>Canadá</h3>
+    </div>
+</div>
+
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="fechar" onclick="fecharModal()">&times</span>
+        <div id="conteudo"></div>
+    </div>
+</div>
+
+<script>
+
+const paises = {
+
+brasil: `
+<h1>BRASIL</h1>
+<p>Brasil é um país localizado na América do Sul, conhecido por sua grande diversidade cultural, riquezas naturais e extensa biodiversidade. Possui uma mistura de tradições, costumes e influências de diferentes povos, tornando sua cultura única. O país também se destaca por suas paisagens variadas, praias, florestas, gastronomia e festas populares, sendo um dos destinos turísticos mais conhecidos do mundo.</p>
+
+<h2>PONTOS TURÍSTICOS</h2>
+
+<p><b> Cristo Redentor</b><br>
+Localizado no alto do morro do Corcovado, é um dos monumentos mais famosos do mundo e um dos principais símbolos do Brasil. Possui cerca de 38 metros de altura e oferece uma vista panorâmica da cidade. Além de sua importância turística, representa um importante símbolo religioso e cultural, atraindo milhões de visitantes todos os anos.</p>
+
+<p><b> Cataratas do Iguaçu</b><br>
+Um conjunto impressionante de quedas d’água cercadas por natureza exuberante. É considerado um dos lugares naturais mais bonitos do mundo, reunindo centenas de quedas que formam uma paisagem única. O local também abriga rica biodiversidade, trilhas, passeios e áreas de preservação ambiental.</p>
+
+<p><b> Pelourinho</b><br>
+Centro histórico famoso por sua arquitetura colonial colorida, cultura afro-brasileira, música e tradição. Suas ruas de pedra, casarões antigos e igrejas históricas atraem turistas do mundo inteiro, sendo considerado um importante patrimônio cultural brasileiro.</p>
+`,
+
+japao: `
+<h1>JAPÃO</h1>
+
+<p>Japão é um país localizado no leste da Ásia, conhecido por unir tradição e tecnologia de forma única. Sua cultura é marcada por costumes antigos, templos, gastronomia tradicional e festivais.</p>
+
+<h2>PONTOS TURÍSTICOS</h2>
+
+<p><b> Monte Fuji</b><br>
+A montanha mais famosa do Japão, conhecida por sua beleza e importância cultural. Além de ser o ponto mais alto do país, é considerada símbolo nacional e atrai visitantes durante todas as estações, especialmente para trilhas e observação da paisagem.</p>
+
+<p><b> Templo Senso-ji</b><br>
+Um dos templos mais antigos e visitados do Japão, famoso por sua arquitetura tradicional. O local possui grande importância religiosa e cultural, recebendo milhões de turistas todos os anos que visitam seus jardins, portões históricos e áreas sagradas.</p>
+
+<p><b> Castelo de Osaka</b><br>
+Um castelo histórico cercado por jardins, conhecido por sua importância na história japonesa. Sua arquitetura preservada representa o período feudal do Japão, oferecendo aos visitantes uma experiência cultural e histórica única.</p>
+`,
+
+franca: `
+<h1>FRANÇA</h1>
+
+<p>França é um país localizado na Europa Ocidental, conhecido por sua rica história, cultura, arte e gastronomia.</p>
+
+<h2>PONTOS TURÍSTICOS</h2>
+
+<p><b> Torre Eiffel</b><br>
+O monumento mais famoso da França, construído em 1889 e considerado símbolo de Paris. Inicialmente criticada, tornou-se um dos pontos turísticos mais visitados do mundo, oferecendo vistas panorâmicas da cidade.</p>
+
+<p><b> Museu do Louvre</b><br>
+Um dos maiores museus do mundo, famoso por abrigar obras importantes, incluindo a Mona Lisa. Seu enorme acervo reúne milhares de peças históricas, artísticas e culturais de diversas épocas e civilizações.</p>
+
+<p><b> Palácio de Versalhes</b><br>
+Um enorme palácio conhecido por sua arquitetura luxuosa e jardins impressionantes. Foi residência da realeza francesa e representa o poder e a riqueza da monarquia durante séculos.</p>
+`,
+
+italia: `
+<h1>ITÁLIA</h1>
+
+<p>Itália é um país localizado no sul da Europa, conhecido por sua rica história, cultura, arte e gastronomia.</p>
+
+<h2>PONTOS TURÍSTICOS</h2>
+
+<p><b> Coliseu</b><br>
+O Coliseu é um dos monumentos mais famosos da Itália e um dos maiores símbolos da civilização romana. 
+Construído no século I d.C., durante o governo dos imperadores da dinastia Flávia, esse enorme anfiteatro podia receber cerca de 50 mil espectadores.
+ Nele eram realizados combates de gladiadores, apresentações públicas e outros espetáculos. Mesmo após séculos de terremotos e desgaste natural,
+  o Coliseu continua sendo uma das atrações turísticas mais visitadas do mundo e um importante testemunho da engenharia da Roma Antiga..</p>
+
+<p><b> Torre de Pisa</b><br>
+A Torre de Pisa é conhecida mundialmente por sua inclinação característica.
+ Construída como campanário da catedral da cidade de Pisa, sua inclinação começou ainda durante a construção devido ao solo instável sob a fundação. 
+ Com aproximadamente 56 metros de altura, a torre passou por diversas obras de estabilização para evitar seu colapso. 
+ Hoje, ela é um dos principais cartões-postais da Itália e atrai milhões de visitantes que costumam tirar fotos criativas simulando estar segurando ou empurrando a torre.</p>
+
+<p><b> Veneza</b><br>
+Veneza é uma das cidades mais singulares do mundo, construída sobre mais de 100 pequenas ilhas ligadas por pontes e separadas por canais.
+ Em vez de ruas tradicionais, grande parte da locomoção acontece por barcos e gôndolas. A cidade foi um importante centro comercial e marítimo
+  durante a Idade Média e o Renascimento, acumulando grande riqueza e influência. Entre seus pontos mais famosos estão a Praça de São Marcos, 
+  a Basílica de São Marcos e o Grande Canal. Sua arquitetura histórica, seus canais e sua atmosfera romântica fazem de Veneza um dos destinos turísticos mais admirados do planeta.</p>
+`,
+
+canada: `
+<h1>CANADÁ</h1>
+
+<p>Canadá é um país localizado na América do Norte, conhecido por suas paisagens naturais, diversidade cultural e alta qualidade de vida.</p>
+
+<h2>PONTOS TURÍSTICOS</h2>
+
+<p><b> Cataratas do Niágara</b><br>
+Localizadas na província de Ontário, na fronteira entre o Canadá e os Estados Unidos, 
+as Cataratas do Niágara formam um dos conjuntos de quedas d'água mais impressionantes do mundo. 
+Elas são compostas por três cataratas principais, sendo a Horseshoe Falls a maior e mais famosa do lado canadense. 
+Além da beleza natural, a região oferece passeios de barco que chegam bem perto das quedas, mirantes panorâmicos e 
+atrações turísticas que recebem milhões de visitantes todos os anos.</p>
+
+<p><b> Parque Nacional Banff</b><br>
+Fundado em 1885, Banff é o parque nacional mais antigo do Canadá e está localizado nas Montanhas Rochosas, na província de Alberta. 
+O parque é conhecido por suas paisagens espetaculares, incluindo lagos de águas azul-turquesa, como o Lago Louise, montanhas 
+cobertas de neve e uma rica vida selvagem. É um destino popular para atividades ao ar livre, como trilhas, esqui, ciclismo 
+e observação de animais. Banff também faz parte do conjunto de parques das Rochosas Canadenses reconhecido como Patrimônio Mundial pela UNESCO.</p>
+
+<p><b> CN Tower</b><br>
+A CN Tower é um dos símbolos mais reconhecidos do Canadá e domina o horizonte da cidade de Toronto. 
+Inaugurada em 1976, a torre tem 553 metros de altura e foi a estrutura mais alta do mundo por mais de três décadas. 
+Os visitantes podem subir até seus observatórios para apreciar vistas panorâmicas da cidade e do Lago Ontário. 
+Para quem busca uma experiência mais radical, a atração oferece o EdgeWalk, uma caminhada ao ar livre ao redor da parte externa da torre, a mais de 350 metros de altura.</p>
+`
+};
+
+function abrirPais(nome){
+    document.getElementById("conteudo").innerHTML = paises[nome];
+    document.getElementById("modal").style.display = "block";
+}
+
+function fecharModal(){
+    document.getElementById("modal").style.display = "none";
+}
+
+window.onclick = function(event){
+    if(event.target == document.getElementById("modal")){
+        fecharModal();
+    }
+}
+
+</script>
+
+</body>
+</html>
